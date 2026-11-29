@@ -18,9 +18,10 @@ package dev.recompbootstrap.smoke;
 final class PerformancePresets {
     private PerformancePresets() { }
 
-    static final int CUSTOM = 0, BATTERY = 1, ADAPTIVE = 2, MAX = 3;
-    static final String[] IDS = {"custom", "battery", "adaptive", "max"};
-    static final String[] LABELS = {"Custom", "Battery", "Adaptive", "Max (default)"};
+    // TURBO is a fork addition (NovaPocket): it is appended after MAX so the indices of the upstream presets do not move.
+    static final int CUSTOM = 0, BATTERY = 1, ADAPTIVE = 2, MAX = 3, TURBO = 4;
+    static final String[] IDS = {"custom", "battery", "adaptive", "max", "turbo"};
+    static final String[] LABELS = {"Custom", "Battery", "Adaptive", "Max (default)", "Turbo"};
 
     /** The rows a preset sets, in this order in VALUES; no other row is ever written by a preset. */
     static final String[] KEYS = {SettingsSchema.FRAME_CAP, SettingsSchema.RENDER_SCALE, SettingsSchema.SCALER,
@@ -29,7 +30,9 @@ final class PerformancePresets {
             null,
             {SettingsSchema.CAP_30, SettingsSchema.RENDER_SCALE_100, SettingsSchema.SCALER_FSR1, SettingsSchema.FG_OFF},
             {SettingsSchema.CAP_AUTO, SettingsSchema.RENDER_SCALE_100, SettingsSchema.SCALER_FSR1, SettingsSchema.FG_OFF},
-            {SettingsSchema.CAP_60, SettingsSchema.RENDER_SCALE_100, SettingsSchema.SCALER_FSR1, SettingsSchema.FG_OFF}};
+            {SettingsSchema.CAP_60, SettingsSchema.RENDER_SCALE_100, SettingsSchema.SCALER_FSR1, SettingsSchema.FG_OFF},
+            // Turbo: 40 fps (3 refreshes at 120 Hz), the 960x540 internal size upscaled by Snapdragon GSR 1. Frame generation stays off.
+            {SettingsSchema.CAP_40, SettingsSchema.RENDER_SCALE_75, SettingsSchema.SCALER_GSR1, SettingsSchema.FG_OFF}};
 
     // PLACEHOLDER texts until the preset runs (experiment E-P1): they say what each preset sets, never what it saves.
     // (one line with the names of unavailable presets after it: at most 55 characters each)
@@ -37,7 +40,8 @@ final class PerformancePresets {
             "Your own cap, render size, scaler and frame generation.",
             "30 fps cap (original console cap), 100 % render, FSR 1.",
             "Automatic cap, 100 % render, FSR 1.",
-            "60 fps cap, 100 % render, FSR 1: the default."};
+            "60 fps cap, 100 % render, FSR 1: the default.",
+            "40 fps cap, 75 % render, Snapdragon GSR 1."};
     static final String TEXT_WORLD_KEPT = "World rows are not changed by a preset.";
     static final String TEXT_UNAVAILABLE = "Not in this game build: ";
 
