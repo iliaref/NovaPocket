@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- The name on the home screen (the lead's decision under the owner's "use your discretion", 2026-10-05).
-         Owner 2026-10-25: the project is FivePocket (FivePocket, FivePocket iOS, FivePocket Duo, FivePocket Thor Edition); the menu header is "FivePocket" (ShellPages.TITLE). -->
-    <!-- Single-screen QoL edition: its own name beside the normal app's. -->
-    <string name="app_name">FivePocket</string>
+    <!-- The name on the home screen. NovaPocket is a fork of FivePocket (GPL-3.0-or-later); the upstream credit stays in
+         the app's notices and in CREDITS.md. The menu header is the same name (ShellPages.TITLE). -->
+    <string name="app_name">NovaPocket</string>
     <string name="smoke_heading">Graphics self-test</string>
 </resources>
