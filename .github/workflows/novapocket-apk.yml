@@ -1,0 +1,26 @@
+name: build NovaPocket APK
+on:
+  push:
+    branches: [main, master, nova]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: '17'}
+      - name: Android SDK parts
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" \
+            "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
+      - name: Build
+        working-directory: editions/single-screen/android
+        run: ./gradlew --no-daemon --max-workers=2 --no-configuration-cache :app:assemblePublic -PpublicTestSigned
+      - uses: actions/upload-artifact@v4
+        with:
+          name: NovaPocket-apk
+          path: editions/single-screen/android/app/build/outputs/apk/public/*.apk
