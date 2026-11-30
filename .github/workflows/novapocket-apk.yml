@@ -19,7 +19,7 @@ jobs:
             "platforms;android-35" "build-tools;35.0.0" "ndk;27.2.12479018" "cmake;3.22.1"
       - name: Build
         working-directory: editions/single-screen/android
-        run: ./gradlew --no-daemon --max-workers=2 --no-configuration-cache :app:assemblePublic -PpublicTestSigned
+        run: ./gradlew --no-daemon --max-workers=2 --no-configuration-cache :app:assemblePublic -PpublicTestSigned -PturnipPublic=false
       - uses: actions/upload-artifact@v4
         with:
           name: NovaPocket-apk
